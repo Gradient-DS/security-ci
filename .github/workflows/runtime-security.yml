@@ -37,7 +37,7 @@ on:
           the rules were validated against is stated rather than drifting.
         type: string
         required: false
-        default: '0.44.1'
+        default: '0.45.2'
       tooling-ref:
         description: >-
           Ref of Gradient-DS/security-ci to take the Falco rules from. Empty (the
