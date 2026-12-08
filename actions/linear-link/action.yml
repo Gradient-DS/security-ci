@@ -1,7 +1,7 @@
 name: Linear link
 description: >-
   Fails a pull request whose description does not link a Linear ticket with a
-  magic word (`Fixes GRA-123`, `Part of ISMS-123`). Bot PRs, promotions
+  magic word (`Fixes GRA-123`, `Part of GRA-123`; ISMS ids work too). Bot PRs, promotions
   (dev -> test, test -> main) and PRs labelled `no-ticket` pass. See README.md.
 runs:
   using: composite
