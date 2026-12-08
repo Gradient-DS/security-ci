@@ -1,7 +1,8 @@
 """Fail a pull request whose description does not link a Linear ticket.
 
 Reads the `pull_request` event from GITHUB_EVENT_PATH. A link is a magic word
-followed by a GRA ticket id, e.g. `Fixes GRA-123` or `Part of GRA-123`.
+followed by a GRA or ISMS ticket id, e.g. `Fixes GRA-123` or `Part of GRA-123`; either
+prefix works with any magic word.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import re
 import sys
 
 LINK = re.compile(
-    r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|completes?|part\s+of|refs?|related\s+to)\s*:?\s+GRA-\d+\b",
+    r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|completes?|part\s+of|refs?|related\s+to)\s*:?\s+(?:GRA|ISMS)-\d+\b",
     re.IGNORECASE,
 )
 # Template examples sit in HTML comments; they must not count as a link.
@@ -38,7 +39,8 @@ def verdict(pr: dict) -> tuple[bool, str]:
         return True, f"linked: {match.group(0)}"
     return False, (
         "No Linear ticket in the PR description. Add `Fixes GRA-123` (this PR completes it) "
-        f"or `Part of GRA-123` (more PRs follow) under ## Linear, or label the PR {ESCAPE_LABEL}."
+        "or `Part of GRA-123` (more PRs follow) under ## Linear (an ISMS-123 id works too), "
+        f"or label the PR {ESCAPE_LABEL}."
     )
 
 
