@@ -1,4 +1,4 @@
-"""linear-link passes a PR only with a magic-word GRA link, or as a listed exemption."""
+"""linear-link passes a PR only with a magic-word GRA or ISMS link, or as a listed exemption."""
 
 from __future__ import annotations
 
@@ -40,6 +40,9 @@ def _pr(
         "Closes GRA-9, GRA-10",
         "Resolved: GRA-42",
         "Part of GRA-491",
+        "Fixes ISMS-472",
+        "part of isms-472",
+        "Fixes GRA-12, ISMS-3",
         "part  of GRA-491 and Fixes GRA-474",
         "Refs GRA-7",
         "Related to GRA-7",
@@ -58,6 +61,8 @@ def test_magic_word_link_passes(body: str) -> None:
         "Fixes #12",
         "Fixes GRA-",
         "Fixes ABC-123",
+        "Fixes ISMS-",
+        "ISMS-472",
         "prefixes GRA-123",
         "## Linear\n\nFixes GRA-",
         "## Linear\n\n<!-- Fixes GRA-123 when this PR completes the ticket -->",
